@@ -1,0 +1,50 @@
+mixin field(label, id, placeholder)
+  .field
+    label(for=id)= label
+    .control
+      input.input(id=id type='text' placeholder=placeholder)
+      .error(id=id + '-error')
+
+mixin select(label, id, options)
+  .field
+    label(for=id)= label
+    .control
+      select.input(id=id)
+        option(value='') Оберіть
+        each o in options
+          option(value=o)= o
+      .error(id=id + '-error')
+
+main.content
+  h1 Параметри склопакета
+  .cols
+    form.form#order-form
+      +field('Ширина, мм', 'width')
+      +field('Висота, мм', 'height')
+      +select('Тип скла', 'glass', ['Звичайне', 'Енергозберігаюче', 'Загартоване'])
+      +select('Кількість камер', 'chambers', ['1', '2'])
+      +select('Дистанційна рамка', 'frame', ['Алюмінієва', '«Тепла»'])
+      +select('Наповнення камер', 'filling', ['Повітря', 'Аргон', 'Криптон'])
+      +field('Кількість, шт.', 'quantity')
+      h2 Дані клієнта
+      +field('ПІБ клієнта', 'client')
+      +field('Телефон', 'phone', '+380')
+    .side
+      aside.panel
+        h2 Розрахунок
+        .row
+          span Площа виробу, м²:
+          b#area —
+        .row
+          span Потреба в склі, м²:
+          b#glass-need —
+        .row
+          span Довжина рамки, м:
+          b#frame-length —
+        .price
+          span Вартість:
+          span
+            span#cost —
+            |  грн
+        button.btn(type='button') Зберегти замовлення
+      p.hint Повідомлення про помилки виводяться біля полів

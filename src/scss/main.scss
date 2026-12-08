@@ -1,0 +1,50 @@
+@use "variables" as *;
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:16px;color:$text;background:$bg;min-height:100vh}
+.header{height:$header-height;background:#fff;border-bottom:2px solid $blue;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.logo{font-size:24px;font-weight:700;color:$blue;letter-spacing:.5px}
+.logo span{color:$light}
+.user{font-size:16px;background:$bg;border:1px solid $line;border-radius:6px;padding:8px 16px}
+.layout{display:flex;min-height:calc(100vh - #{$header-height})}
+.sidebar{width:$sidebar-width;background:$blue;padding:24px 16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.menu-item{display:block;padding:12px 16px;border-radius:6px;color:#fff;text-decoration:none;font-size:16px;border-left:4px solid transparent}
+.menu-item.active{background:rgba(255,255,255,.15);border-left-color:$light;font-weight:700}
+.content{flex:1;padding:32px;min-width:0}
+h1{font-size:24px;margin-bottom:24px;color:$blue}
+h2{font-size:20px;margin:28px 0 16px;color:$blue}
+.cols{display:flex;gap:32px;align-items:flex-start}
+.form{flex:1;min-width:0;max-width:560px}
+.field{display:flex;align-items:flex-start;margin-bottom:16px}
+.field label{width:200px;padding-top:11px;flex-shrink:0}
+.control{flex:1;min-width:0}
+.input{width:100%;height:44px;border:1px solid $line;border-radius:6px;background:#fff;padding:0 12px;font-size:16px;color:$text;font-family:inherit;display:block}
+.error{color:$error;font-size:14px;margin-top:4px}
+.field.has-error .input{border-color:$error;border-width:2px}
+.panel{width:$panel-width;background:#fff;border:1px solid $line;border-top:4px solid $light;border-radius:6px;padding:24px;flex-shrink:0}
+.panel h2{margin:0 0 20px}
+.row{display:flex;justify-content:space-between;margin-bottom:14px}
+.row b{font-weight:700}
+.price{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0;padding-top:16px;border-top:1px solid $line;font-size:20px;font-weight:700}
+.btn{display:block;width:100%;height:48px;background:$blue;color:#fff;border:0;border-radius:6px;font-size:16px;font-weight:700;font-family:inherit}
+.hint{margin-top:16px;font-size:14px;color:#555;max-width:$panel-width}
+.table{width:100%;border-collapse:collapse;background:#fff;border:1px solid $line}
+.table th{background:$blue;color:#fff;text-align:left;padding:12px;font-size:16px}
+.table td{padding:12px;border-top:1px solid $line;height:52px;vertical-align:middle}
+.select{display:inline-block;min-width:150px;height:36px;line-height:34px;border:1px solid $line;border-radius:6px;background:#fff;padding:0 12px}
+.empty{padding:16px;color:#555}
+@media (max-width: $bp-tablet){
+ .layout{flex-direction:column}
+ .sidebar{width:100%;flex-direction:row;padding:12px 16px;gap:8px}
+ .menu-item{flex:1;text-align:center;border-left:0;border-bottom:4px solid transparent;padding:10px 8px}
+ .menu-item.active{border-bottom-color:$light}
+ .cols{flex-direction:column;gap:24px}
+ .form,.panel{width:100%;max-width:none}
+ .content{padding:20px 16px}
+}
+@media (max-width: $bp-mobile){
+ .header{padding:0 12px;height:64px}
+ .logo{font-size:20px}.user{font-size:13px;padding:6px 10px}
+ .field{flex-direction:column}.field label{width:auto;padding:0 0 6px}.control{width:100%}
+ .table th,.table td{padding:8px 6px;font-size:13px}.select{min-width:0;width:100%;padding:0 4px;font-size:12px;white-space:nowrap}.table td:nth-child(3){font-size:12px}
+}
