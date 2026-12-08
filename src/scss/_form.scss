@@ -1,0 +1,78 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.cols {
+  @include flex(row, flex-start, flex-start, 32px);
+
+  @include respond($bp-tablet) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+  }
+}
+
+.side {
+  @include respond($bp-tablet) {
+    width: 100%;
+  }
+}
+
+.form {
+  flex: 1;
+  min-width: 0;
+  max-width: 560px;
+
+  @include respond($bp-tablet) {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.field {
+  @include flex(row, flex-start, flex-start);
+  margin-bottom: 16px;
+
+  label {
+    flex-shrink: 0;
+    width: 200px;
+    padding-top: 11px;
+  }
+
+  @include respond($bp-mobile) {
+    flex-direction: column;
+
+    label {
+      width: auto;
+      padding: 0 0 6px;
+    }
+  }
+}
+
+.control {
+  flex: 1;
+  min-width: 0;
+
+  @include respond($bp-mobile) {
+    width: 100%;
+  }
+}
+
+.input {
+  @include control;
+  display: block;
+}
+
+.error {
+  margin-top: 4px;
+  color: $error;
+  font-size: 14px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.field.has-error .input {
+  border: 2px solid $error;
+}

@@ -1,0 +1,42 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  @include flex(row, space-between, center);
+  height: $header-height;
+  padding: 0 24px;
+  background: $white;
+  border-bottom: 2px solid $blue;
+
+  @include respond($bp-mobile) {
+    height: 64px;
+    padding: 0 12px;
+  }
+}
+
+.logo {
+  color: $blue;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  span {
+    color: $light;
+  }
+
+  @include respond($bp-mobile) {
+    font-size: 20px;
+  }
+}
+
+.user {
+  padding: 8px 16px;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $bg;
+
+  @include respond($bp-mobile) {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}

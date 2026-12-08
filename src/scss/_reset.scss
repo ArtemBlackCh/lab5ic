@@ -1,0 +1,41 @@
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: $bg;
+  color: $text;
+  font-family: $font;
+  font-size: 16px;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+h1 {
+  margin-bottom: 24px;
+  color: $blue;
+  font-size: 24px;
+
+  @media (max-width: $bp-mobile) {
+    font-size: 20px;
+  }
+}
+
+h2 {
+  margin: 28px 0 16px;
+  color: $blue;
+  font-size: 20px;
+}

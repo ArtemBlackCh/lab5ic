@@ -1,30 +1,19 @@
-mixin field(label, id, placeholder)
-  .field
-    label(for=id)= label
-    .control
-      input.input(id=id type='text' placeholder=placeholder)
-      .error(id=id + '-error')
-
-mixin select(label, id, options)
-  .field
-    label(for=id)= label
-    .control
-      select.input(id=id)
-        option(value='') Оберіть
-        each o in options
-          option(value=o)= o
-      .error(id=id + '-error')
+-
+  const glassTypes = ['Звичайне', 'Енергозберігаюче', 'Загартоване']
+  const chambers = ['1', '2']
+  const frames = ['Алюмінієва', '«Тепла»']
+  const fillings = ['Повітря', 'Аргон', 'Криптон']
 
 main.content
   h1 Параметри склопакета
   .cols
-    form.form#order-form
+    form.form#order-form(novalidate)
       +field('Ширина, мм', 'width')
       +field('Висота, мм', 'height')
-      +select('Тип скла', 'glass', ['Звичайне', 'Енергозберігаюче', 'Загартоване'])
-      +select('Кількість камер', 'chambers', ['1', '2'])
-      +select('Дистанційна рамка', 'frame', ['Алюмінієва', '«Тепла»'])
-      +select('Наповнення камер', 'filling', ['Повітря', 'Аргон', 'Криптон'])
+      +select('Тип скла', 'glass', glassTypes)
+      +select('Кількість камер', 'chambers', chambers)
+      +select('Дистанційна рамка', 'frame', frames)
+      +select('Наповнення камер', 'filling', fillings)
       +field('Кількість, шт.', 'quantity')
       h2 Дані клієнта
       +field('ПІБ клієнта', 'client')
@@ -46,5 +35,5 @@ main.content
           span
             span#cost —
             |  грн
-        button.btn(type='button') Зберегти замовлення
+        button.btn(type='button' id='save') Зберегти замовлення
       p.hint Повідомлення про помилки виводяться біля полів

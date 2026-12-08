@@ -2,11 +2,24 @@ $blue: #1F4E79;
 $light: #5B9BD5;
 $bg: #F2F4F7;
 $text: #222222;
-$error: #C0392B;
+$white: #FFFFFF;
 $line: #C9D1DB;
+$error: #C0392B;
 
+$statuses: (
+  new: $light,
+  approved: #2E8B57,
+  production: #D98E04,
+  ready: $blue,
+  delivered: #6B7280
+);
+
+$font: Arial, Helvetica, sans-serif;
+$radius: 6px;
 $header-height: 72px;
 $sidebar-width: 240px;
 $panel-width: 340px;
+
 $bp-tablet: 900px;
+$bp-table: 600px;
 $bp-mobile: 480px;

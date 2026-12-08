@@ -1,0 +1,21 @@
+mixin field(label, id, placeholder)
+  .field
+    label(for=id)= label
+    .control
+      input.input(id=id name=id type='text' placeholder=placeholder)
+      .error(id=id + '-error')
+
+mixin select(label, id, options)
+  .field
+    label(for=id)= label
+    .control
+      select.input(id=id name=id)
+        option(value='') Оберіть
+        each option in options
+          option(value=option)= option
+      .error(id=id + '-error')
+
+mixin menu(items, active)
+  nav.sidebar
+    each item in items
+      a.menu-item(href=item.href class=item.id === active ? 'active' : '')= item.title

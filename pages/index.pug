@@ -1,4 +1,7 @@
+include mixins.pug
+include sidebar.pug
+
 include header.pug
 .layout
-  include sidebar.pug
+  +menu(menuItems, 'order')
   include content.pug

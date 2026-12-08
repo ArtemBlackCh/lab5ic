@@ -1,0 +1,45 @@
+include mixins.pug
+include sidebar.pug
+
+-
+  const statuses = [
+    { key: 'new', title: 'Нове' },
+    { key: 'approved', title: 'Погоджено' },
+    { key: 'production', title: 'У виробництві' },
+    { key: 'ready', title: 'Готове' },
+    { key: 'delivered', title: 'Доставлено' }
+  ]
+  const orders = [
+    { id: 1, client: 'Іваненко І. І.', params: '1000×1500 мм, 1 камера, 2 шт.', cost: '4360,00 грн', status: 'new' },
+    { id: 2, client: 'Петренко П. П.', params: '1000×1000 мм, 2 камери, 1 шт.', cost: '3870,00 грн', status: 'approved' },
+    { id: 3, client: 'Сидоренко С. С.', params: '300×300 мм, 1 камера, 1 шт.', cost: '156,00 грн', status: 'ready' }
+  ]
+
+mixin orderRow(order)
+  tr
+    td(data-label='№')= order.id
+    td(data-label='Клієнт')= order.client
+    td(data-label='Параметри')= order.params
+    td(data-label='Вартість')= order.cost
+    td(data-label='Статус')
+      select.input.status(class='status--' + order.status name='status-' + order.id)
+        each status in statuses
+          option(value=status.key selected=status.key === order.status)= status.title
+
+include header.pug
+.layout
+  +menu(menuItems, 'orders')
+  main.content
+    h1 Замовлення
+    .table-wrap
+      table.table
+        thead
+          tr
+            th №
+            th Клієнт
+            th Параметри
+            th Вартість
+            th Статус
+        tbody
+          each order in orders
+            +orderRow(order)

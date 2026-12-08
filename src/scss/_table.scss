@@ -1,0 +1,70 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.table-wrap {
+  @include card;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    padding: 12px;
+    background: $blue;
+    color: $white;
+    text-align: left;
+  }
+
+  td {
+    height: 56px;
+    padding: 8px 12px;
+    border-top: 1px solid $line;
+    vertical-align: middle;
+  }
+}
+
+.status {
+  min-width: 170px;
+  height: 36px;
+  border-width: 2px;
+}
+
+@each $name, $color in $statuses {
+  .status--#{$name} {
+    border-color: $color;
+  }
+}
+
+@include respond($bp-table) {
+  .table {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: block;
+      padding: 8px 12px;
+      border-top: 1px solid $line;
+    }
+
+    td {
+      @include flex(row, space-between, center, 12px);
+      height: auto;
+      padding: 6px 0;
+      border: 0;
+
+      &::before {
+        content: attr(data-label);
+        color: #555555;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .status {
+    min-width: 0;
+    width: 60%;
+  }
+}
