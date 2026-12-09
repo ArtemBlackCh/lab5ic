@@ -1,0 +1,34 @@
+{
+  "limits": {
+    "sizeMin": 300,
+    "sizeMax": 3000,
+    "quantityMin": 1,
+    "quantityMax": 100
+  },
+  "workPrice": 300,
+  "chambers": [
+    { "id": "1", "name": "1", "value": 1 },
+    { "id": "2", "name": "2", "value": 2 }
+  ],
+  "glass": [
+    { "id": "regular", "name": "Звичайне", "price": 450 },
+    { "id": "low-e", "name": "Енергозберігаюче", "price": 650 },
+    { "id": "tempered", "name": "Загартоване", "price": 900 }
+  ],
+  "frames": [
+    { "id": "aluminum", "name": "Алюмінієва", "price": 40 },
+    { "id": "warm", "name": "«Тепла»", "price": 90 }
+  ],
+  "fillings": [
+    { "id": "air", "name": "Повітря", "price": 0 },
+    { "id": "argon", "name": "Аргон", "price": 120 },
+    { "id": "krypton", "name": "Криптон", "price": 450 }
+  ],
+  "statuses": [
+    { "id": "new", "name": "Нове" },
+    { "id": "approved", "name": "Погоджено" },
+    { "id": "production", "name": "У виробництві" },
+    { "id": "ready", "name": "Готове" },
+    { "id": "delivered", "name": "Доставлено" }
+  ]
+}

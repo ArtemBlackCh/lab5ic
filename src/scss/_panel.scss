@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use 'variables' as *;
 @use 'mixins' as *;
 
@@ -44,4 +45,22 @@
   margin-top: 16px;
   color: #555555;
   font-size: 14px;
+}
+
+.notice {
+  margin-top: 12px;
+  font-size: 14px;
+
+  &:empty {
+    display: none;
+  }
+
+  &--ok {
+    color: map.get($statuses, approved);
+    font-weight: 700;
+  }
+
+  &--error {
+    color: $error;
+  }
 }

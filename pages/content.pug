@@ -1,19 +1,13 @@
--
-  const glassTypes = ['Звичайне', 'Енергозберігаюче', 'Загартоване']
-  const chambers = ['1', '2']
-  const frames = ['Алюмінієва', '«Тепла»']
-  const fillings = ['Повітря', 'Аргон', 'Криптон']
-
 main.content
   h1 Параметри склопакета
   .cols
     form.form#order-form(novalidate)
       +field('Ширина, мм', 'width')
       +field('Висота, мм', 'height')
-      +select('Тип скла', 'glass', glassTypes)
-      +select('Кількість камер', 'chambers', chambers)
-      +select('Дистанційна рамка', 'frame', frames)
-      +select('Наповнення камер', 'filling', fillings)
+      +select('Тип скла', 'glass', [])
+      +select('Кількість камер', 'chambers', [])
+      +select('Дистанційна рамка', 'frame', [])
+      +select('Наповнення камер', 'filling', [])
       +field('Кількість, шт.', 'quantity')
       h2 Дані клієнта
       +field('ПІБ клієнта', 'client')
@@ -36,4 +30,5 @@ main.content
             span#cost —
             |  грн
         button.btn(type='button' id='save') Зберегти замовлення
+      p.notice#save-message(role='status')
       p.hint Повідомлення про помилки виводяться біля полів
